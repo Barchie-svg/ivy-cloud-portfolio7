@@ -143,3 +143,64 @@ Add project screenshots to a `screenshots/` folder before final submission:
 **Project:** CloudFolio 2.0  
 **Developer:** Ivy Barchebo  
 **AWS Region:** Europe (Stockholm) — `eu-north-1`
+
+## Cloud Architecture
+
+```mermaid
+flowchart TD
+    U[User Browser] -->|HTTPS| CF[Amazon CloudFront]
+    CF --> S3[Amazon S3 Static Website]
+
+    U -->|Contact Form| API[Amazon API Gateway]
+    API --> L[AWS Lambda]
+    L --> DB[(Amazon DynamoDB)]
+
+    GH[GitHub Repository] --> GA[GitHub Actions]
+    GA -->|AWS IAM Credentials| S3
+    GA -.->|Cache Invalidation - Pending| CF
+```
+
+## Deployment
+
+CloudFolio uses GitHub Actions to automate deployments.
+
+- Trigger: Push to the main branch.
+- Deployment target: Amazon S3.
+- AWS region: eu-north-1.
+- IAM deployment user: github-deployer.
+- Credentials are stored in GitHub repository secrets.
+
+## Technologies Used
+
+- HTML, CSS and JavaScript
+- Amazon S3
+- Amazon CloudFront
+- AWS Lambda
+- Amazon API Gateway
+- Amazon DynamoDB
+- GitHub Actions
+
+## Setup
+
+1. Clone this repository.
+2. Configure the AWS resources.
+3. Configure GitHub repository secrets:
+   - AWS_ACCESS_KEY_ID
+   - AWS_SECRET_ACCESS_KEY
+4. Push changes to main.
+5. GitHub Actions automatically synchronizes website files to S3.
+
+## Cleanup Checklist
+
+When the project is no longer needed, remove:
+
+- [ ] CloudFront distribution
+- [ ] API Gateway API
+- [ ] Lambda function
+- [ ] DynamoDB table
+- [ ] S3 bucket and website files
+- [ ] GitHub deployment IAM user
+- [ ] IAM access keys and custom policy
+- [ ] GitHub repository secrets
+
+Check AWS Billing after cleanup and confirm the budget alert remains active.
