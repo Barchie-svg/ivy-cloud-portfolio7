@@ -258,3 +258,11 @@ Resources requiring review and cleanup:
 - GitHub repository secrets.
 
 AWS Billing and budget alerts should be reviewed before and after cleanup.
+
+### CloudFront HTTPS Deployment – Pending
+
+The CloudFolio website is successfully hosted on Amazon S3, and the serverless contact form is integrated with API Gateway, AWS Lambda and DynamoDB. Automated deployment through GitHub Actions was also configured and tested successfully.
+
+The final CloudFront distribution and HTTPS configuration could not be completed because my AWS account was suspended during the account verification process. This prevented me from proceeding with CloudFront setup and cache invalidation testing.
+
+The CloudFront configuration remains pending until AWS account access is restored.
