@@ -204,3 +204,57 @@ When the project is no longer needed, remove:
 - [ ] GitHub repository secrets
 
 Check AWS Billing after cleanup and confirm the budget alert remains active.
+## Week 4: CloudFront, CI/CD and Cloud Architecture
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[User Browser] -->|HTTPS| B[Amazon CloudFront]
+    B --> C[Amazon S3 Website Bucket]
+
+    A -->|Contact Form| D[Amazon API Gateway]
+    D --> E[AWS Lambda]
+    E --> F[Amazon DynamoDB]
+
+    G[GitHub Repository] --> H[GitHub Actions]
+    H -->|S3 Sync| C
+    H -->|Cache Invalidation| B
+```
+
+### Automated Deployment
+
+GitHub Actions is configured to trigger whenever code is pushed to the `main` branch.
+
+The workflow:
+1. Checks out the GitHub repository.
+2. Configures AWS credentials using GitHub repository secrets.
+3. Synchronizes website files to the S3 bucket.
+4. Is prepared to invalidate the CloudFront cache after distribution configuration.
+
+### HTTPS Deployment Status
+
+The CloudFolio website is hosted on Amazon S3.
+
+CloudFront HTTPS deployment remains pending because AWS account suspension prevented the creation and verification of a CloudFront distribution.
+
+### Security
+
+- AWS credentials are stored as GitHub repository secrets.
+- Deployment access should follow the principle of least privilege.
+- A dedicated IAM deployment identity is planned.
+- GitHub OIDC is a potential improvement.
+
+### Cost Management and Cleanup
+
+Resources requiring review and cleanup:
+
+- CloudFront distribution.
+- S3 bucket and stored objects.
+- API Gateway.
+- Lambda function.
+- DynamoDB table.
+- IAM deployment user and access keys.
+- GitHub repository secrets.
+
+AWS Billing and budget alerts should be reviewed before and after cleanup.
